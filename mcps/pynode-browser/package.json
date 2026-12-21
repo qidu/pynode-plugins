@@ -1,0 +1,29 @@
+{
+  "name": "@pynode/browser-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PyNode Browser MCP with Playwright, embedded WebView, and Chrome CDP backends",
+  "type": "module",
+  "bin": {
+    "pynode-browser": "src/index.js"
+  },
+  "exports": {
+    ".": "./src/server.js",
+    "./config": "./src/config.js",
+    "./session-manager": "./src/session-manager.js",
+    "./embedded-backend": "./src/backends/embedded-backend.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "start:http": "node src/index.js --transport http",
+    "test": "node --test --test-concurrency=1",
+    "test:unit": "node --test --test-concurrency=1 test/*.unit.test.js",
+    "test:integration": "node --test --test-concurrency=1 test/*.integration.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

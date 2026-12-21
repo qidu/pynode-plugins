@@ -1,0 +1,56 @@
+[package]
+name = "pynode-mail"
+version = "0.1.0"
+description = "Standalone MCP server for mail, contacts and calendar, built on flectar-mail-core"
+license = "AGPL-3.0-only"
+publish = false
+edition = "2024"
+rust-version = "1.97"
+
+# Own workspace root so the [patch.crates-io] entries below apply to this
+# build. flectar-mail-core's workspace inheritance resolves against the mail
+# repository's root manifest; its patches do not carry over and are repeated
+# here (docs/proposals/headless-mail-library-proposal.md, section 4.1).
+[workspace]
+
+[dependencies]
+flectar-mail-core = { path = "../../../mail/crates/flectar-mail-core", default-features = false }
+# The same MCP SDK and feature set as Flectar Mail's own bridge
+# (src/agents/bridge.rs), so both servers expose the same protocol behavior.
+rmcp = { version = "3.10", default-features = false, features = ["server", "transport-io"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "io-util", "fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+# The default profile directory follows the platform's data/cache dirs.
+dirs = "6"
+# Staged copies of the files agents attach, and the event dates list_events
+# parses.
+tempfile = "3"
+chrono = { version = "0.4", features = ["serde"] }
+
+# open_no_follow passes O_NOFOLLOW/O_NONBLOCK/O_NOCTTY; path_of resolves a
+# handle through F_GETPATH on macOS (ported from src/agents/server).
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# open_no_follow passes FILE_FLAG_OPEN_REPARSE_POINT.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
+
+# jmap-client makes its own HTTP clients, which can't take the app's proxy
+# and TLS settings; the vendored copy carries six interop patches. See
+# patches/jmap-client/README.md in the mail repository.
+[patch.crates-io]
+jmap-client = { path = "../../../mail/crates/jmap-client" }
+# One read-only string for html5ever's named character references instead of
+# a 231 KiB phf map; see patches/web_atoms/README.md in the mail repository.
+web_atoms = { path = "../../../mail/crates/web_atoms" }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+tempfile = "3"
+
+[build-dependencies]
+cfg_aliases = "0.2"
