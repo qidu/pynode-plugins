@@ -13,6 +13,10 @@ rust-version = "1.97"
 # here (docs/proposals/headless-mail-library-proposal.md, section 4.1).
 [workspace]
 
+[[bin]]
+name = "pynode_mail"
+path = "src/main.rs"
+
 [dependencies]
 flectar-mail-core = { path = "../../../mail/crates/flectar-mail-core", default-features = false }
 # The same MCP SDK and feature set as Flectar Mail's own bridge

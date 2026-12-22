@@ -50,21 +50,21 @@ const CHANGES_PER_MINUTE: usize = 100;
 const MAX_CHANGED_MESSAGES: usize = 100;
 
 const ACCESS_OFF: &str =
-    "Agent access is off. The user can turn it on with `pynode-mail agent-access on`.";
+    "Agent access is off. The user can turn it on with `pynode_mail agent-access on`.";
 const DRAFTS_OFF: &str =
-    "Writing drafts is off. The user can allow it with `pynode-mail agent-access`.";
+    "Writing drafts is off. The user can allow it with `pynode_mail agent-access`.";
 
 /// The refusal for a permission the user hasn't given, such as "Moving
 /// messages".
 fn turned_off(what: &str) -> String {
-    format!("{what} is off. The user can allow it with `pynode-mail agent-access`.")
+    format!("{what} is off. The user can allow it with `pynode_mail agent-access`.")
 }
 const ON_DEVICE_CANT_SEND: &str = "Mail on this device is answered from an email account. \
 Pass the account_id of one agents can read.";
 const NOT_AGENTS_DRAFT: &str = "Agents can change only their own drafts, and only until the \
 user changes them or moves them to Trash or Spam. Write a new draft instead.";
 const NOT_SHARED: &str = "That isn't available to agents. The user chooses what agents can read \
-     with `pynode-mail agent-access`.";
+     with `pynode_mail agent-access`.";
 
 /// Calls and changed messages in the last minute, to keep a runaway agent
 /// from flooding the server or turning the user's mail over.

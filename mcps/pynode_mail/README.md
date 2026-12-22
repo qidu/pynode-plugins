@@ -1,4 +1,4 @@
-# pynode-mail
+# pynode_mail
 
 A standalone MCP server for the user's mail, contacts and calendar — no GUI.
 It embeds [`flectar-mail-core`](../../../mail/crates/flectar-mail-core), the
@@ -31,10 +31,10 @@ loses them.
 
 ```sh
 # 1. Add an account (servers are discovered from the address)
-PYNODE_MAIL_PASSWORD='…' pynode-mail account add --email jane@example.com
+PYNODE_MAIL_PASSWORD='…' pynode_mail account add --email jane@example.com
 
 # 2. Let agents read the mail
-pynode-mail agent-access on
+pynode_mail agent-access on
 ```
 
 Then point the MCP host at the binary:
@@ -43,7 +43,7 @@ Then point the MCP host at the binary:
 {
   "mcpServers": {
     "mail": {
-      "command": "/path/to/pynode-mail"
+      "command": "/path/to/pynode_mail"
     }
   }
 }
@@ -61,45 +61,45 @@ list.
 ```sh
 # IMAP + SMTP, servers discovered from the address (provider config,
 # Thunderbird's database, or the domain's MX host)
-PYNODE_MAIL_PASSWORD='…' pynode-mail account add --email jane@example.com
+PYNODE_MAIL_PASSWORD='…' pynode_mail account add --email jane@example.com
 
 # Explicit servers
-PYNODE_MAIL_PASSWORD='…' pynode-mail account add --email jane@example.com \
+PYNODE_MAIL_PASSWORD='…' pynode_mail account add --email jane@example.com \
     --imap mail.example.com:993 --smtp mail.example.com:465
 
 # STARTTLS ports instead
-PYNODE_MAIL_PASSWORD='…' pynode-mail account add --email jane@example.com \
+PYNODE_MAIL_PASSWORD='…' pynode_mail account add --email jane@example.com \
     --starttls --imap mail.example.com:143 --smtp mail.example.com:587
 
 # A different sign-in name and the name recipients see
-PYNODE_MAIL_PASSWORD='…' pynode-mail account add --email jane@example.com \
+PYNODE_MAIL_PASSWORD='…' pynode_mail account add --email jane@example.com \
     --username jane.doe --name "Jane Doe"
 
 # Receive-only (no SMTP server)
-PYNODE_MAIL_PASSWORD='…' pynode-mail account add --email jane@example.com \
+PYNODE_MAIL_PASSWORD='…' pynode_mail account add --email jane@example.com \
     --imap mail.example.com --no-smtp
 
 # POP3
-PYNODE_MAIL_PASSWORD='…' pynode-mail account add --email jane@example.com \
+PYNODE_MAIL_PASSWORD='…' pynode_mail account add --email jane@example.com \
     --protocol pop3 --imap mail.example.com:995 --no-smtp
 
 # A test server on this machine (a local Dovecot, Mailpit, …), no encryption.
 # --plain is for loopback testing: the password crosses only this machine,
 # and the core allows password sign-in without TLS only this way.
-PYNODE_MAIL_PASSWORD='…' pynode-mail account add --email test@localhost \
+PYNODE_MAIL_PASSWORD='…' pynode_mail account add --email test@localhost \
     --plain --imap 127.0.0.1:1143 --smtp 127.0.0.1:1025
 
 # The same with Dovecot's defaults from the mail repo's own end-to-end
 # tests: receive-only IMAP on the test port
-PYNODE_MAIL_PASSWORD='…' pynode-mail account add --email test@localhost \
+PYNODE_MAIL_PASSWORD='…' pynode_mail account add --email test@localhost \
     --plain --imap 127.0.0.1:1143 --no-smtp
 
 # JMAP (e.g. Fastmail, with an app password)
-PYNODE_MAIL_PASSWORD='…' pynode-mail account add --email jane@fastmail.com \
+PYNODE_MAIL_PASSWORD='…' pynode_mail account add --email jane@fastmail.com \
     --protocol jmap --jmap-url https://api.fastmail.com/jmap/session
 
 # The accounts the profile has, as JSON
-pynode-mail account list
+pynode_mail account list
 ```
 
 ### Local mail: no server, no keychain
@@ -114,12 +114,12 @@ to pick up new arrivals.
 
 ```sh
 # This machine's Unix mail spool (the mail cron and local daemons deliver)
-pynode-mail account import /var/mail/$USER
+pynode_mail account import /var/mail/$USER
 
 # An mbox export, a maildir, a folder of .eml files
-pynode-mail account import ~/Downloads/Inbox.mbox
-pynode-mail account import ~/Maildir
-pynode-mail account import saved-messages/*.eml
+pynode_mail account import ~/Downloads/Inbox.mbox
+pynode_mail account import ~/Maildir
+pynode_mail account import saved-messages/*.eml
 ```
 
 Agents then read the imported mail like any account's: `list_folders` shows
@@ -130,7 +130,7 @@ need a browser sign-in with registered client IDs. To use one, set the
 account up in Flectar Mail and run this server against that profile:
 
 ```sh
-pynode-mail --flectar-profile
+pynode_mail --flectar-profile
 ```
 
 The keychain entries are per profile, so the server then reads the exact
@@ -143,20 +143,20 @@ itself gives; every other capability is a separate grant:
 
 ```sh
 # Read-only access
-pynode-mail agent-access on
+pynode_mail agent-access on
 
 # Also let agents write drafts and mark messages read/flagged
-pynode-mail agent-access on --allow drafts --allow mark
+pynode_mail agent-access on --allow drafts --allow mark
 
 # Everything: drafts, attach, save, mark, move, label
-pynode-mail agent-access on --allow drafts --allow attach --allow save \
+pynode_mail agent-access on --allow drafts --allow attach --allow save \
     --allow mark --allow move --allow label
 
 # The current policy, as JSON
-pynode-mail agent-access status
+pynode_mail agent-access status
 
 # Off again
-pynode-mail agent-access off
+pynode_mail agent-access off
 ```
 
 The policy lives in the profile's settings and is read on every call, so a
@@ -224,7 +224,7 @@ The call layer is ported from Flectar Mail's agent server and enforces:
 Logs go to stderr (stdout is the protocol), `warn` by default:
 
 ```sh
-PYNODE_MAIL_LOG=info pynode-mail
+PYNODE_MAIL_LOG=info pynode_mail
 ```
 
 A locked or unreachable keychain (an SSH session, a locked Linux session)

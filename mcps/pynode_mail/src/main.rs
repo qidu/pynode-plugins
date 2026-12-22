@@ -1,19 +1,19 @@
-//! pynode-mail: a standalone MCP server for the user's mail, contacts and
+//! pynode_mail: a standalone MCP server for the user's mail, contacts and
 //! calendar, built on flectar-mail-core. No GUI: an agent's app starts it on
 //! stdio, and it serves the tool surface Flectar Mail's agent access defines,
 //! against a mail profile it owns itself.
 //!
 //! Usage:
-//!   pynode-mail [--profile DIR | --flectar-profile]
+//!   pynode_mail [--profile DIR | --flectar-profile]
 //!       Serve MCP on stdio. The profile is DIR, Flectar Mail's own profile
 //!       (don't run both against it at once), or a profile of the server's
 //!       own in the platform's data directory.
-//!   pynode-mail agent-access [on|off|status] [--allow WHAT] [--deny WHAT] [profile flags]
+//!   pynode_mail agent-access [on|off|status] [--allow WHAT] [--deny WHAT] [profile flags]
 //!       Read or change what agents may do. WHAT is one of: drafts, attach,
 //!       save, mark, move, label.
-//!   pynode-mail account list [profile flags]
+//!   pynode_mail account list [profile flags]
 //!       The accounts of the profile, as JSON.
-//!   pynode-mail account add --email ADDR [--protocol imap|pop3|jmap]
+//!   pynode_mail account add --email ADDR [--protocol imap|pop3|jmap]
 //!       [--imap HOST[:PORT]] [--smtp HOST[:PORT] | --no-smtp]
 //!       [--jmap-url URL] [--username NAME] [--name NAME] [--starttls]
 //!       [--password PASS] [profile flags]
@@ -21,7 +21,7 @@
 //!       The password comes from --password or PYNODE_MAIL_PASSWORD, is
 //!       checked against the servers, and lives in the operating system's
 //!       keychain.
-//!   pynode-mail account import FILE... [profile flags]
+//!   pynode_mail account import FILE... [profile flags]
 //!       Import mbox files, maildirs, .eml files and ZIP archives of them
 //!       into the profile's local mail — mail that lives only on this
 //!       device, such as a Unix mail spool (/var/mail/$USER). No server
@@ -51,14 +51,14 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
-const USAGE: &str = "pynode-mail — MCP server for the user's mail, contacts and calendar
+const USAGE: &str = "pynode_mail — MCP server for the user's mail, contacts and calendar
 
 Usage:
-  pynode-mail [--profile DIR | --flectar-profile]
-  pynode-mail agent-access [on|off|status] [--allow WHAT] [--deny WHAT] [profile flags]
-  pynode-mail account list [profile flags]
-  pynode-mail account add --email ADDR [options] [profile flags]
-  pynode-mail account import FILE... [profile flags]
+  pynode_mail [--profile DIR | --flectar-profile]
+  pynode_mail agent-access [on|off|status] [--allow WHAT] [--deny WHAT] [profile flags]
+  pynode_mail account list [profile flags]
+  pynode_mail account add --email ADDR [options] [profile flags]
+  pynode_mail account import FILE... [profile flags]
 
 Profile:
   --profile DIR       Use DIR as the profile (mail store) directory.
@@ -456,7 +456,7 @@ async fn resolve_servers(
         })?;
         if !found.trusted {
             eprintln!(
-                "pynode-mail: these settings came over a channel that could have altered \
+                "pynode_mail: these settings came over a channel that could have altered \
                  them; check them against the provider's documentation"
             );
         }
@@ -630,14 +630,14 @@ async fn main() {
     let paths = match paths(&args) {
         Ok(paths) => paths,
         Err(error) => {
-            eprintln!("pynode-mail: {error}");
+            eprintln!("pynode_mail: {error}");
             std::process::exit(1);
         }
     };
     let core = match start_core(paths).await {
         Ok(core) => core,
         Err(error) => {
-            eprintln!("pynode-mail: the mail store couldn't start: {error}");
+            eprintln!("pynode_mail: the mail store couldn't start: {error}");
             std::process::exit(1);
         }
     };
@@ -649,28 +649,28 @@ async fn main() {
         } => match agent_access(&core, switch, allow, deny).await {
             Ok(()) => 0,
             Err(error) => {
-                eprintln!("pynode-mail: {error}");
+                eprintln!("pynode_mail: {error}");
                 1
             }
         },
         Command::AccountList => match account_list(&core).await {
             Ok(()) => 0,
             Err(error) => {
-                eprintln!("pynode-mail: {error}");
+                eprintln!("pynode_mail: {error}");
                 1
             }
         },
         Command::AccountAdd(add) => match account_add(&core, add).await {
             Ok(()) => 0,
             Err(error) => {
-                eprintln!("pynode-mail: {error}");
+                eprintln!("pynode_mail: {error}");
                 1
             }
         },
         Command::AccountImport { files } => match account_import(&core, files).await {
             Ok(()) => 0,
             Err(error) => {
-                eprintln!("pynode-mail: {error}");
+                eprintln!("pynode_mail: {error}");
                 1
             }
         },
@@ -680,12 +680,12 @@ async fn main() {
                 Ok(service) => match service.waiting().await {
                     Ok(_) => 0,
                     Err(error) => {
-                        eprintln!("pynode-mail: {error}");
+                        eprintln!("pynode_mail: {error}");
                         1
                     }
                 },
                 Err(error) => {
-                    eprintln!("pynode-mail: couldn't start: {error}");
+                    eprintln!("pynode_mail: couldn't start: {error}");
                     1
                 }
             }

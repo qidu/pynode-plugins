@@ -15,8 +15,8 @@ same policy model, grants and limits.
 - Language/toolchain: Rust (own workspace; path-depends on the `mail`
   checkout beside this repo)
 - Transport: stdio
-- Accounts: `pynode-mail account add` (password in the OS keychain), or
-  `pynode-mail account import` for local mbox/maildir mail with no server
+- Accounts: `pynode_mail account add` (password in the OS keychain), or
+  `pynode_mail account import` for local mbox/maildir mail with no server
 - Docs: [mcps/pynode_mail/README.md](mcps/pynode_mail/README.md)
 
 ```sh

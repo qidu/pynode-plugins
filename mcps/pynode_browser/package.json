@@ -5,7 +5,7 @@
   "description": "PyNode Browser MCP with Playwright, embedded WebView, and Chrome CDP backends",
   "type": "module",
   "bin": {
-    "pynode-browser": "src/index.js"
+    "pynode_browser": "src/index.js"
   },
   "exports": {
     ".": "./src/server.js",

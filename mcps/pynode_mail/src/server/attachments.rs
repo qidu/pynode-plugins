@@ -20,7 +20,7 @@ use std::{
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
 const ATTACHING_OFF: &str = "Attaching files is off. The user can allow it with \
-`pynode-mail agent-access`.";
+`pynode_mail agent-access`.";
 const APP_DATA: &str = "Agents can't attach the files the mail store keeps its own data in.";
 /// The start of the name of each folder of copies.
 const COPIES_PREFIX: &str = "agent-files-";
