@@ -35,7 +35,7 @@ impl ServerHandler for Mcp {
     fn get_info(&self) -> ServerConfig {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(
-                Implementation::new("pynode-mail", env!("CARGO_PKG_VERSION"))
+                Implementation::new("pynode_mail", env!("CARGO_PKG_VERSION"))
                     .with_title("PyNode Mail"),
             )
             .with_instructions(tools::INSTRUCTIONS)

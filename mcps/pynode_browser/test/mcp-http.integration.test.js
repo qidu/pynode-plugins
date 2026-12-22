@@ -22,7 +22,7 @@ test('real HTTP MCP client can discover and drive a browser', { timeout: 120000 
   const running = await startHttpServer(config);
   try {
     const initialized = await rpc(running.url, 'initialize', { protocolVersion: '2025-03-26' });
-    assert.equal(initialized.result.serverInfo.name, 'pynode-browser');
+    assert.equal(initialized.result.serverInfo.name, 'pynode_browser');
     const listed = await rpc(running.url, 'tools/list');
     assert.equal(listed.result.tools.length, 16);
     const navigated = await rpc(running.url, 'tools/call', {

@@ -3,7 +3,7 @@
 Standalone MCP servers for PyNode and other MCP hosts. Each directory under
 `mcps/` is a self-contained server with its own toolchain, README and tests.
 
-## mcps/pynode-mail
+## mcps/pynode_mail
 
 A standalone MCP server for the user's mail, contacts and calendar — no GUI.
 It embeds [`flectar-mail-core`](https://github.com/flectar/mail/tree/main/crates/flectar-mail-core), the
@@ -17,13 +17,13 @@ same policy model, grants and limits.
 - Transport: stdio
 - Accounts: `pynode-mail account add` (password in the OS keychain), or
   `pynode-mail account import` for local mbox/maildir mail with no server
-- Docs: [mcps/pynode-mail/README.md](mcps/pynode-mail/README.md)
+- Docs: [mcps/pynode_mail/README.md](mcps/pynode_mail/README.md)
 
 ```sh
-cd mcps/pynode-mail && cargo build --release
+cd mcps/pynode_mail && cargo build --release
 ```
 
-## mcps/pynode-browser
+## mcps/pynode_browser
 
 A standalone MCP server for browser automation. It drives a browser through
 Playwright, an embedded WebView, or an existing Chrome over CDP, and exposes
@@ -33,8 +33,8 @@ MCP tools.
 - Language/toolchain: Node.js 22+
 - Transports: stdio, or HTTP on loopback with bearer-token auth
   (`npm run start:http`) plus `/control/*` operator endpoints
-- Docs: [mcps/pynode-browser/README.md](mcps/pynode-browser/README.md)
+- Docs: [mcps/pynode_browser/README.md](mcps/pynode_browser/README.md)
 
 ```sh
-cd mcps/pynode-browser && npm install
+cd mcps/pynode_browser && npm install
 ```

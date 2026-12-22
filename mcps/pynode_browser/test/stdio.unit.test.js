@@ -20,7 +20,7 @@ test('stdio transport exchanges one JSON-RPC message per line', async () => {
   input.write(`${JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} })}\n`);
   const response = await responsePromise;
   assert.equal(response.id, 1);
-  assert.equal(response.result.serverInfo.name, 'pynode-browser');
+  assert.equal(response.result.serverInfo.name, 'pynode_browser');
   input.write(`${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })}\n`);
   await running.close();
 });

@@ -12,7 +12,7 @@ test('MCP initialize and tools/list expose the browser contract', async () => {
   const app = application();
   const initialized = await app.handle({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26' } });
   assert.equal(initialized.result.protocolVersion, '2025-03-26');
-  assert.equal(initialized.result.serverInfo.name, 'pynode-browser');
+  assert.equal(initialized.result.serverInfo.name, 'pynode_browser');
   const listed = await app.handle({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} });
   const names = listed.result.tools.map(tool => tool.name);
   assert.ok(names.includes('browser_navigate'));

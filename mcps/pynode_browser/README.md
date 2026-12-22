@@ -11,7 +11,7 @@ The server provides bounded page snapshots, revisioned element references, navig
 ## Install
 
 ```bash
-cd ../pynode-plugins/mcps/pynode-browser
+cd ../pynode-plugins/mcps/pynode_browser
 npm install
 npx playwright install chromium
 ```
@@ -62,13 +62,13 @@ Use `*` only when every origin is intentionally allowed.
 In **Settings → Shared Skills & MCP**, add:
 
 ```text
-Name: pynode-browser
+Name: pynode_browser
 Type: http
 URL: <the /mcp URL from startup output>
 Header: Authorization: Bearer task-token
 ```
 
-Enable `pynode-browser` in the desired agent profile. Update the URL if the server restarts on a different port.
+Enable `pynode_browser` in the desired agent profile. Update the URL if the server restarts on a different port.
 
 The agent can then discover tools such as `browser_navigate`, `browser_snapshot`, `browser_click`, and `browser_screenshot`.
 
